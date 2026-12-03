@@ -4,7 +4,9 @@ type SearchValue = string | number | boolean;
 
 export type Search = Readonly<Record<string, SearchValue | readonly SearchValue[] | undefined>>;
 
-export type BuildPathOptions<Pattern extends string> = { search?: Search } & (HasRequiredParams<Pattern> extends true
+export type BuildPathOptions<Pattern extends string> = {
+  search?: Search;
+} & (HasRequiredParams<Pattern> extends true
   ? { params: PathParams<Pattern> }
   : { params?: PathParams<Pattern> });
 
@@ -13,9 +15,13 @@ type BuildPathArgs<Pattern extends string> =
     ? [options: BuildPathOptions<Pattern>]
     : [options?: BuildPathOptions<Pattern>];
 
-const encodeWildcard = (value: string): string => value.split('/').map(encodeURIComponent).join('/');
+const encodeWildcard = (value: string): string =>
+  value.split('/').map(encodeURIComponent).join('/');
 
-const fillSegment = (segment: string, params: Readonly<Record<string, string | undefined>>): string[] => {
+const fillSegment = (
+  segment: string,
+  params: Readonly<Record<string, string | undefined>>,
+): string[] => {
   if (segment === '*') {
     return [encodeWildcard(params['*'] ?? '')];
   }
@@ -46,7 +52,10 @@ const buildSearch = (search: Search): string => {
  * buildPath('/users/:userId', { params: { userId: '42' }, search: { tab: 'posts' } })
  * // => '/users/42?tab=posts'
  */
-export const buildPath = <Pattern extends string>(pattern: Pattern, ...[options]: BuildPathArgs<Pattern>): string => {
+export const buildPath = <Pattern extends string>(
+  pattern: Pattern,
+  ...[options]: BuildPathArgs<Pattern>
+): string => {
   const params: Readonly<Record<string, string | undefined>> = options?.params ?? {};
   const pathname = pattern
     .split('/')

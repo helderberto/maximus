@@ -15,7 +15,8 @@ interface User {
 
 // A reusable transform is a plain function with a return annotation. No generics.
 const transformUser = (dto: UserDto): User => transformData(dto, { keys: 'camelCase' });
-const transformUsers = (dtos: readonly UserDto[]): User[] => transformData(dtos, { keys: 'camelCase' });
+const transformUsers = (dtos: readonly UserDto[]): User[] =>
+  transformData(dtos, { keys: 'camelCase' });
 const dtos: UserDto[] = [
   { user_id: 1, first_name: 'Ada' },
   { user_id: 2, first_name: 'Grace' },
@@ -60,7 +61,10 @@ describe('transformData with arrays and query libraries', () => {
 
   it('types TanStack Query `select` with a reusable function or an annotated arrow', () => {
     const types = () => {
-      const user: User = useQuery({ queryFn: async (): Promise<UserDto> => dtos[0]!, select: transformUser });
+      const user: User = useQuery({
+        queryFn: async (): Promise<UserDto> => dtos[0]!,
+        select: transformUser,
+      });
       const users: User[] = useQuery({
         queryFn: async () => dtos,
         select: (data): User[] => transformData(data, { keys: 'camelCase' }),
@@ -75,7 +79,8 @@ describe('transformData with arrays and query libraries', () => {
       const user: User = defineQuery<User>({ transformResponse: transformUser });
       // RTK Query lets `transformResponse` return a promise, so an inline arrow annotates its result.
       const users: User[] = defineQuery<User[]>({
-        transformResponse: (response: UserDto[]): User[] => transformData(response, { keys: 'camelCase' }),
+        transformResponse: (response: UserDto[]): User[] =>
+          transformData(response, { keys: 'camelCase' }),
       });
       return [user, users];
     };
@@ -144,7 +149,9 @@ describe('transformData with arrays and query libraries', () => {
     expect(suggestionsAfter("exclude: ['")).toEqual(['first_name']);
     // Each option shows one description on hover, not the merged docs of every union member.
     const hover = (marker: string) =>
-      ts.displayPartsToString(service.getQuickInfoAtPosition(file, source.indexOf(marker) + 1)?.documentation);
+      ts.displayPartsToString(
+        service.getQuickInfoAtPosition(file, source.indexOf(marker) + 1)?.documentation,
+      );
     expect(hover("keys: 'camelCase'")).toMatch(/^Converts every key of the DTO to this case/);
     expect(hover('transformData({')).toMatch(/^Transforms a DTO/);
   });

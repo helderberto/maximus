@@ -27,7 +27,14 @@ describe('transformData exclude', () => {
       keys: 'camelCase',
       fields: { fullName: (source) => `${source.first_name} ${source.last_name}` },
     });
-    expect(Object.keys(user)).toEqual(['userId', 'firstName', 'lastName', 'passwordHash', 'auditLog', 'fullName']);
+    expect(Object.keys(user)).toEqual([
+      'userId',
+      'firstName',
+      'lastName',
+      'passwordHash',
+      'auditLog',
+      'fullName',
+    ]);
   });
 
   it('leaves excluded DTO keys out of the result, for one DTO and for arrays', () => {
@@ -73,8 +80,11 @@ describe('transformData exclude', () => {
       exclude: ['nickname'],
       fields: { fullName: (source) => source.first_name },
     });
-    // @ts-expect-error: without `keys`, only `fields` are kept, so there is nothing to exclude.
-    const pick: { id: number } = transformData(dto, { exclude: ['first_name'], fields: { id: 'user_id' } });
+    const pick: { id: number } = transformData(dto, {
+      // @ts-expect-error: without `keys`, only `fields` are kept, so there is nothing to exclude.
+      exclude: ['first_name'],
+      fields: { id: 'user_id' },
+    });
     expect([required, unknownKey, pick]).toHaveLength(3);
   });
 });

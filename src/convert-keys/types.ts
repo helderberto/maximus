@@ -35,7 +35,9 @@ type JoinWords<Words extends string[], Glue extends string> = Words extends [
     : `${First}${Glue}${JoinWords<Rest, Glue>}`
   : '';
 
-type CapitalizeWords<Words extends string[]> = { [I in keyof Words]: Capitalize<Lowercase<Words[I]>> };
+type CapitalizeWords<Words extends string[]> = {
+  [I in keyof Words]: Capitalize<Lowercase<Words[I]>>;
+};
 type LowercaseWords<Words extends string[]> = { [I in keyof Words]: Lowercase<Words[I]> };
 type UppercaseWords<Words extends string[]> = { [I in keyof Words]: Uppercase<Words[I]> };
 
@@ -51,9 +53,10 @@ type JoinInCase<Words extends string[], Case extends KeyCase> = Case extends 'ca
         ? JoinWords<LowercaseWords<Words>, '-'>
         : JoinWords<UppercaseWords<Words>, '_'>;
 
-type SplitLeadingUnderscores<Key extends string, Prefix extends string = ''> = Key extends `_${infer Rest}`
-  ? SplitLeadingUnderscores<Rest, `${Prefix}_`>
-  : [Prefix, Key];
+type SplitLeadingUnderscores<
+  Key extends string,
+  Prefix extends string = '',
+> = Key extends `_${infer Rest}` ? SplitLeadingUnderscores<Rest, `${Prefix}_`> : [Prefix, Key];
 
 /** One key in the target case. Leading underscores are kept: `_id` stays `_id`. */
 export type ConvertKey<Key extends string, Case extends KeyCase> = string extends Key
@@ -62,7 +65,8 @@ export type ConvertKey<Key extends string, Case extends KeyCase> = string extend
     ? `${Prefix}${JoinInCase<SplitWords<Rest>, Case>}`
     : Key;
 
-type Unconverted = Date | RegExp | Error | Promise<unknown> | ReadonlyMap<unknown, unknown> | ReadonlySet<unknown>;
+type Unconverted =
+  Date | RegExp | Error | Promise<unknown> | ReadonlyMap<unknown, unknown> | ReadonlySet<unknown>;
 
 /** Every key in the target case, nested objects and arrays included. */
 export type ConvertKeys<Value, Case extends KeyCase> = Value extends readonly unknown[]
@@ -71,10 +75,13 @@ export type ConvertKeys<Value, Case extends KeyCase> = Value extends readonly un
     ? Value
     : Value extends object
       ? {
-          [K in keyof Value as K extends string ? ConvertKey<K, Case> : K extends number ? K : never]: ConvertKeys<
-            Value[K],
-            Case
-          >;
+          [
+            K in keyof Value as K extends string
+              ? ConvertKey<K, Case>
+              : K extends number
+                ? K
+                : never
+          ]: ConvertKeys<Value[K], Case>;
         }
       : Value;
 

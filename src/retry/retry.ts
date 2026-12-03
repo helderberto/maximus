@@ -30,7 +30,10 @@ const sleep = (ms: number, signal?: AbortSignal) =>
  * @example
  * await retry(({ signal }) => fetch(url, { signal }), { attempts: 3, signal })
  */
-export const retry = async <T>(fn: (context: RetryContext) => Promise<T>, options: RetryOptions): Promise<T> => {
+export const retry = async <T>(
+  fn: (context: RetryContext) => Promise<T>,
+  options: RetryOptions,
+): Promise<T> => {
   const { attempts, backoff = exponentialBackoff, shouldRetry = () => true, signal } = options;
   for (let attempt = 1; ; attempt += 1) {
     signal?.throwIfAborted();

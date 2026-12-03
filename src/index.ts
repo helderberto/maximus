@@ -22,4 +22,9 @@ export type { ConvertKeysOptions, KeyCase } from './convert-keys';
 export type { FormatRelativeTimeOptions } from './format-relative-time';
 export type { DebounceOptions, Debounced } from './debounce';
 export type { ThrottleOptions, Throttled } from './throttle';
-export type { Field, ParseSearchParamsOptions, SearchParamsResult, SearchParamsSchema } from './parse-search-params';
+export type {
+  Field,
+  ParseSearchParamsOptions,
+  SearchParamsResult,
+  SearchParamsSchema,
+} from './parse-search-params';

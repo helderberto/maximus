@@ -5,7 +5,10 @@ Returns a copy of a value with its keys in another case. The result type carries
 ```ts
 import { convertKeys } from 'mxs';
 
-const user = convertKeys({ user_id: 1, home_address: { street_name: 'Main' } }, { to: 'camelCase' });
+const user = convertKeys(
+  { user_id: 1, home_address: { street_name: 'Main' } },
+  { to: 'camelCase' },
+);
 // => { userId: 1, homeAddress: { streetName: 'Main' } }
 // user: { userId: number; homeAddress: { streetName: string } }
 ```
@@ -13,7 +16,9 @@ const user = convertKeys({ user_id: 1, home_address: { street_name: 'Main' } }, 
 ## Signature
 
 ```ts
-convertKeys(value, { to: 'camelCase' | 'PascalCase' | 'snake_case' | 'kebab-case' | 'CONSTANT_CASE' });
+convertKeys(value, {
+  to: 'camelCase' | 'PascalCase' | 'snake_case' | 'kebab-case' | 'CONSTANT_CASE',
+});
 ```
 
 ## Behavior

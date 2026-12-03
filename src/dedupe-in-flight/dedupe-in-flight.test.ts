@@ -40,6 +40,8 @@ describe('dedupeInFlight', () => {
 
   it('keeps the function signature', () => {
     const load = dedupeInFlight(async (id: number, full: boolean) => ({ id, full }));
-    expectTypeOf(load).toEqualTypeOf<(id: number, full: boolean) => Promise<{ id: number; full: boolean }>>();
+    expectTypeOf(load).toEqualTypeOf<
+      (id: number, full: boolean) => Promise<{ id: number; full: boolean }>
+    >();
   });
 });

@@ -9,7 +9,9 @@ describe('usePrevious', () => {
   });
 
   it('returns the previous distinct value', () => {
-    const { result, rerender } = renderHook(({ value }) => usePrevious(value), { initialProps: { value: 1 } });
+    const { result, rerender } = renderHook(({ value }) => usePrevious(value), {
+      initialProps: { value: 1 },
+    });
     rerender({ value: 2 });
     expect(result.current).toBe(1);
     rerender({ value: 3 });
@@ -17,7 +19,9 @@ describe('usePrevious', () => {
   });
 
   it('keeps the previous value across re-renders with the same value', () => {
-    const { result, rerender } = renderHook(({ value }) => usePrevious(value), { initialProps: { value: 1 } });
+    const { result, rerender } = renderHook(({ value }) => usePrevious(value), {
+      initialProps: { value: 1 },
+    });
     rerender({ value: 2 });
     rerender({ value: 2 });
     expect(result.current).toBe(1);

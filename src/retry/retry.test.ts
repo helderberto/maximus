@@ -10,7 +10,10 @@ describe('retry', () => {
   });
 
   it('rejects with the last error after all attempts', async () => {
-    const fn = vi.fn().mockRejectedValueOnce(new Error('first')).mockRejectedValueOnce(new Error('last'));
+    const fn = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('first'))
+      .mockRejectedValueOnce(new Error('last'));
     await expect(retry(fn, { attempts: 2, backoff: noDelay })).rejects.toThrow('last');
     expect(fn).toHaveBeenCalledTimes(2);
   });
@@ -31,7 +34,9 @@ describe('retry', () => {
 
   it('stops when shouldRetry returns false', async () => {
     const fn = vi.fn().mockRejectedValue(new Error('fatal'));
-    await expect(retry(fn, { attempts: 5, backoff: noDelay, shouldRetry: () => false })).rejects.toThrow('fatal');
+    await expect(
+      retry(fn, { attempts: 5, backoff: noDelay, shouldRetry: () => false }),
+    ).rejects.toThrow('fatal');
     expect(fn).toHaveBeenCalledTimes(1);
   });
 
@@ -49,7 +54,11 @@ describe('retry', () => {
   it('uses exponential backoff with jitter by default', async () => {
     vi.useFakeTimers();
     vi.spyOn(Math, 'random').mockReturnValue(1);
-    const fn = vi.fn().mockRejectedValueOnce(new Error('a')).mockRejectedValueOnce(new Error('b')).mockResolvedValue(1);
+    const fn = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('a'))
+      .mockRejectedValueOnce(new Error('b'))
+      .mockResolvedValue(1);
     const promise = retry(fn, { attempts: 3 });
     await vi.advanceTimersByTimeAsync(100);
     expect(fn).toHaveBeenCalledTimes(2);
@@ -73,7 +82,9 @@ describe('retry', () => {
 
   it('does not call fn when the signal is already aborted', async () => {
     const fn = vi.fn();
-    await expect(retry(fn, { attempts: 3, signal: AbortSignal.abort(new Error('early')) })).rejects.toThrow('early');
+    await expect(
+      retry(fn, { attempts: 3, signal: AbortSignal.abort(new Error('early')) }),
+    ).rejects.toThrow('early');
     expect(fn).not.toHaveBeenCalled();
   });
 

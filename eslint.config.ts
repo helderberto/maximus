@@ -37,7 +37,9 @@ export default tseslint.config(
     rules: {
       'no-restricted-imports': [
         'error',
-        { patterns: [{ group: ['../*'], message: 'Import across folders through the `@/` alias.' }] },
+        {
+          patterns: [{ group: ['../*'], message: 'Import across folders through the `@/` alias.' }],
+        },
       ],
     },
   },

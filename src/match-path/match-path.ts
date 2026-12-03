@@ -34,7 +34,9 @@ export const matchPath = <Pattern extends string>(
   pattern: Pattern,
   pathnameOrUrl: string,
 ): PathMatch<Pattern> | null => {
-  const result = new URLPattern({ pathname: pattern }).exec({ pathname: toPathname(pathnameOrUrl) });
+  const result = new URLPattern({ pathname: pattern }).exec({
+    pathname: toPathname(pathnameOrUrl),
+  });
   if (!result) {
     return null;
   }

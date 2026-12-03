@@ -19,7 +19,10 @@ const toSelector = <T>(by: keyof T | Selector<T>): Selector<T> =>
  * removeDuplicates(users, { by: 'id' })
  * removeDuplicates(words, { by: (word) => word.toLowerCase() })
  */
-export const removeDuplicates = <T>(items: readonly T[], options?: RemoveDuplicatesOptions<T>): T[] => {
+export const removeDuplicates = <T>(
+  items: readonly T[],
+  options?: RemoveDuplicatesOptions<T>,
+): T[] => {
   const select = options ? toSelector(options.by) : (item: T) => item;
   const seen = new Set<unknown>();
   return items.filter((item) => {

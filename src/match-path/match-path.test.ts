@@ -18,7 +18,9 @@ describe('matchPath', () => {
     });
 
     it('captures the wildcard', () => {
-      expect(matchPath('/files/*', '/files/docs/readme.md')).toEqual({ params: { '*': 'docs/readme.md' } });
+      expect(matchPath('/files/*', '/files/docs/readme.md')).toEqual({
+        params: { '*': 'docs/readme.md' },
+      });
     });
   });
 
@@ -36,21 +38,27 @@ describe('matchPath', () => {
     });
 
     it('decodes params', () => {
-      expect(matchPath('/users/:userId', '/users/caf%C3%A9%20a%2Fb')).toEqual({ params: { userId: 'café a/b' } });
+      expect(matchPath('/users/:userId', '/users/caf%C3%A9%20a%2Fb')).toEqual({
+        params: { userId: 'café a/b' },
+      });
     });
   });
 
   describe('round trip', () => {
     it('returns the params buildPath was given', () => {
       const params = { userId: 'a b/c', postId: 'é' };
-      expect(matchPath('/users/:userId/:postId?', buildPath('/users/:userId/:postId?', { params }))).toEqual({
+      expect(
+        matchPath('/users/:userId/:postId?', buildPath('/users/:userId/:postId?', { params })),
+      ).toEqual({
         params,
       });
     });
 
     it('returns params without the omitted optional', () => {
       const params = { userId: '42' };
-      expect(matchPath('/users/:userId/:postId?', buildPath('/users/:userId/:postId?', { params }))).toEqual({
+      expect(
+        matchPath('/users/:userId/:postId?', buildPath('/users/:userId/:postId?', { params })),
+      ).toEqual({
         params,
       });
     });
