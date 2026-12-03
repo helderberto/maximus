@@ -28,7 +28,7 @@
   "scripts": {
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write . \"!eslint-fixtures/**\"",
+    "format": "prettier --write .",
     "build": "vite build",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -37,7 +37,8 @@
     "typecheck": "tsc --noEmit",
     "commitlint": "commitlint",
     "lint-staged": "lint-staged",
-    "release": "semantic-release"
+    "release": "semantic-release",
+    "format:check": "prettier --check ."
   },
   "lint-staged": {
     "*.{ts,js}": [
@@ -74,6 +75,7 @@
     "@commitlint/cli": "18.6.1",
     "@commitlint/config-conventional": "16.2.4",
     "@eslint/js": "9.39.5",
+    "@helderberto/prettier-config": "0.1.0",
     "@microsoft/api-extractor": "7.60.1",
     "@semantic-release/changelog": "6.0.3",
     "@semantic-release/git": "10.0.1",
@@ -110,5 +112,6 @@
       "ajv": "8.20.0"
     },
     "cross-spawn": "7.1.2"
-  }
+  },
+  "prettier": "@helderberto/prettier-config"
 }

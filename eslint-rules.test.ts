@@ -18,7 +18,6 @@ describe('eslint rules', () => {
     ['braceless-if.ts', 'curly'],
     ['three-params.ts', 'max-params'],
     ['too-many-lines.ts', 'max-lines'],
-    ['prettier-violation.ts', 'prettier/prettier'],
   ])('%s fails with %s', async (file, ruleId) => {
     expect(await ruleIdsFor(file)).toContain(ruleId);
   });
