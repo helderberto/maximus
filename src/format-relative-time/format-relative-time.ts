@@ -42,7 +42,8 @@ export const formatRelativeTime = (
     return null;
   }
   const [unit, seconds] =
-    UNITS.find(([, size]) => Math.abs(diffSeconds) >= size) ?? (['second', 1] as const);
+    UNITS.find(([, size]) => Math.abs(diffSeconds) >= size) ??
+    (UNITS[UNITS.length - 1] as (typeof UNITS)[number]);
   const format = new Intl.RelativeTimeFormat(options?.locale, { numeric: 'auto' });
   return format.format(Math.round(diffSeconds / seconds), unit);
 };

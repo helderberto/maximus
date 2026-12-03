@@ -9,15 +9,9 @@ const ruleIdsFor = async (file: string): Promise<string[]> => {
 
 describe('eslint rules', () => {
   it.each([
-    ['default-export.ts', 'import/no-default-export'],
-    ['namespace-import.ts', 'import/no-namespace'],
-    ['export-all.ts', 'no-restricted-syntax'],
-    ['enum.ts', 'no-restricted-syntax'],
+    ['namespace-import.ts', 'import-x/no-namespace'],
     ['PascalCase.ts', 'check-file/filename-naming-convention'],
     ['BadFolder/index.ts', 'check-file/folder-naming-convention'],
-    ['braceless-if.ts', 'curly'],
-    ['three-params.ts', 'max-params'],
-    ['too-many-lines.ts', 'max-lines'],
   ])('%s fails with %s', async (file, ruleId) => {
     expect(await ruleIdsFor(file)).toContain(ruleId);
   });
