@@ -7,9 +7,9 @@ describe('buildPath', () => {
     });
 
     it('fills required params', () => {
-      expect(buildPath('/users/:userId/posts/:postId', { params: { userId: '42', postId: '7' } })).toBe(
-        '/users/42/posts/7',
-      );
+      expect(
+        buildPath('/users/:userId/posts/:postId', { params: { userId: '42', postId: '7' } }),
+      ).toBe('/users/42/posts/7');
     });
 
     it('fills an optional param when given', () => {
@@ -39,7 +39,9 @@ describe('buildPath', () => {
 
   describe('search', () => {
     it('appends search params', () => {
-      expect(buildPath('/users', { search: { tab: 'posts', page: 2 } })).toBe('/users?tab=posts&page=2');
+      expect(buildPath('/users', { search: { tab: 'posts', page: 2 } })).toBe(
+        '/users?tab=posts&page=2',
+      );
     });
 
     it('drops undefined values', () => {

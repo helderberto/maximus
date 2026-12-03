@@ -18,7 +18,10 @@ export interface UseClickOutsideOptions {
  * @example
  * useClickOutside(menuRef, { onClickOutside: () => setOpen(false) })
  */
-export const useClickOutside = (refs: ElementRef | readonly ElementRef[], options: UseClickOutsideOptions): void => {
+export const useClickOutside = (
+  refs: ElementRef | readonly ElementRef[],
+  options: UseClickOutsideOptions,
+): void => {
   useEventListener(typeof document === 'undefined' ? null : document, {
     type: 'pointerdown',
     listener: (event) => {

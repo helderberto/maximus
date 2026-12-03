@@ -85,22 +85,30 @@ describe('transformData', () => {
     });
 
     it('rejects incomplete fields, unknown keys and mismatched types', () => {
-      // @ts-expect-error: `name` has no source.
-      const missing: { id: number; name: string } = transformData(dto, { fields: { id: 'user_id' } });
+      const missing: { id: number; name: string } = transformData(dto, {
+        // @ts-expect-error: `name` has no source.
+        fields: { id: 'user_id' },
+      });
       // @ts-expect-error: `full_name` is not a DTO key.
       const unknownKey: { name: string } = transformData(dto, { fields: { name: 'full_name' } });
       // @ts-expect-error: `user_id` is a number, not a string.
       const wrongType: { name: string } = transformData(dto, { fields: { name: 'user_id' } });
-      // @ts-expect-error: `email_address` can be null, so it does not fit a string field.
-      const nullable: { email: string } = transformData(dto, { fields: { email: 'email_address' } });
-      // @ts-expect-error: `nickname` is optional, so it does not fit a required field.
-      const optional: { nickname: string } = transformData(dto, { fields: { nickname: 'nickname' } });
+      const nullable: { email: string } = transformData(dto, {
+        // @ts-expect-error: `email_address` can be null, so it does not fit a string field.
+        fields: { email: 'email_address' },
+      });
+      const optional: { nickname: string } = transformData(dto, {
+        // @ts-expect-error: `nickname` is optional, so it does not fit a required field.
+        fields: { nickname: 'nickname' },
+      });
       const computed: { createdAt: Date } = transformData(dto, {
         // @ts-expect-error: the computed value is a string, not a Date.
         fields: { createdAt: (source) => source.created_at },
       });
-      // @ts-expect-error: `extra` is not a domain field.
-      const extra: { id: number } = transformData(dto, { fields: { id: 'user_id', extra: 'first_name' } });
+      const extra: { id: number } = transformData(dto, {
+        // @ts-expect-error: `extra` is not a domain field.
+        fields: { id: 'user_id', extra: 'first_name' },
+      });
       expect([missing, unknownKey, wrongType, nullable, optional, computed, extra]).toHaveLength(7);
     });
   });
@@ -135,15 +143,26 @@ describe('transformData', () => {
           address: (source) => convertKeys(source.home_address, { to: 'camelCase' }),
         },
       });
-      expect(user).toMatchObject({ id: 1, fullName: 'Ada Lovelace', email: null, address: { streetName: 'Main St' } });
+      expect(user).toMatchObject({
+        id: 1,
+        fullName: 'Ada Lovelace',
+        email: null,
+        address: { streetName: 'Main St' },
+      });
     });
 
     it('copies a field unchanged when its keys are data, not field names', () => {
-      const productDto = { product_id: 1, translations: { en_US: 'Hat', pt_BR: 'Chapéu' } as Record<string, string> };
-      const product: { productId: number; translations: Record<string, string> } = transformData(productDto, {
-        keys: 'camelCase',
-        fields: { translations: 'translations' },
-      });
+      const productDto = {
+        product_id: 1,
+        translations: { en_US: 'Hat', pt_BR: 'Chapéu' } as Record<string, string>,
+      };
+      const product: { productId: number; translations: Record<string, string> } = transformData(
+        productDto,
+        {
+          keys: 'camelCase',
+          fields: { translations: 'translations' },
+        },
+      );
       expect(product).toEqual({ productId: 1, translations: { en_US: 'Hat', pt_BR: 'Chapéu' } });
     });
 

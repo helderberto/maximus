@@ -40,7 +40,9 @@ const capitalize = (word: string): string => {
 const joinInCase = (words: string[], keyCase: KeyCase): string => {
   switch (keyCase) {
     case 'camelCase':
-      return words.map((word, index) => (index === 0 ? word.toLowerCase() : capitalize(word))).join('');
+      return words
+        .map((word, index) => (index === 0 ? word.toLowerCase() : capitalize(word)))
+        .join('');
     case 'PascalCase':
       return words.map(capitalize).join('');
     case 'snake_case':
@@ -111,4 +113,5 @@ const convertLevels = (value: unknown, walk: Walk): unknown => {
 export const convertKeys = <Value, Case extends KeyCase>(
   value: Value,
   { to }: ConvertKeysOptions<Case>,
-): ConvertKeys<Value, Case> => convertLevels(value, { to, cache: new Map() }) as ConvertKeys<Value, Case>;
+): ConvertKeys<Value, Case> =>
+  convertLevels(value, { to, cache: new Map() }) as ConvertKeys<Value, Case>;

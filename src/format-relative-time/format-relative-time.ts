@@ -32,12 +32,17 @@ const UNITS = [
  * @example
  * formatRelativeTime(Date.now() - 5 * 60_000) // => '5 minutes ago'
  */
-export const formatRelativeTime = (date: Date | number, options?: FormatRelativeTimeOptions): string | null => {
-  const diffSeconds = (new Date(date).getTime() - new Date(options?.now ?? Date.now()).getTime()) / 1000;
+export const formatRelativeTime = (
+  date: Date | number,
+  options?: FormatRelativeTimeOptions,
+): string | null => {
+  const diffSeconds =
+    (new Date(date).getTime() - new Date(options?.now ?? Date.now()).getTime()) / 1000;
   if (Number.isNaN(diffSeconds)) {
     return null;
   }
-  const [unit, seconds] = UNITS.find(([, size]) => Math.abs(diffSeconds) >= size) ?? UNITS[UNITS.length - 1];
+  const [unit, seconds] =
+    UNITS.find(([, size]) => Math.abs(diffSeconds) >= size) ?? UNITS[UNITS.length - 1];
   const format = new Intl.RelativeTimeFormat(options?.locale, { numeric: 'auto' });
   return format.format(Math.round(diffSeconds / seconds), unit);
 };

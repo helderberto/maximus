@@ -24,7 +24,10 @@ describe('removeDuplicates', () => {
 
   it('removes duplicates by selector', () => {
     const words = ['Apple', 'apple', 'Banana'];
-    expect(removeDuplicates(words, { by: (word) => word.toLowerCase() })).toEqual(['Apple', 'Banana']);
+    expect(removeDuplicates(words, { by: (word) => word.toLowerCase() })).toEqual([
+      'Apple',
+      'Banana',
+    ]);
   });
 
   it('treats falsy keys as normal values', () => {

@@ -5,7 +5,9 @@ Wraps an async function so concurrent identical calls share one pending promise.
 ```ts
 import { dedupeInFlight } from 'mxs';
 
-const fetchUser = dedupeInFlight((id: string) => fetch(`/users/${id}`).then((response) => response.json()));
+const fetchUser = dedupeInFlight((id: string) =>
+  fetch(`/users/${id}`).then((response) => response.json()),
+);
 
 await Promise.all([fetchUser('1'), fetchUser('1')]);
 // => one request

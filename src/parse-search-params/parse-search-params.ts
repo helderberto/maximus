@@ -20,7 +20,8 @@ const BOOLEANS = new Map([
   ['false', false],
 ]);
 
-const isArrayType = (field: Field): field is ArrayType => field === 'string[]' || field === 'number[]';
+const isArrayType = (field: Field): field is ArrayType =>
+  field === 'string[]' || field === 'number[]';
 
 const coerce = (raw: string, type: ScalarType): Scalar | null => {
   if (type === 'string') {
@@ -59,7 +60,10 @@ export const parseSearchParams = <const S extends SearchParamsSchema>(
   options: ParseSearchParamsOptions<S>,
 ): SearchParamsResult<S> => {
   const params = search instanceof URL ? search.searchParams : new URLSearchParams(search);
-  const entries = Object.entries(options.schema).map(([name, field]) => [name, readField(params, { name, field })]);
+  const entries = Object.entries(options.schema).map(([name, field]) => [
+    name,
+    readField(params, { name, field }),
+  ]);
   // Object.fromEntries loses key types. Each entry is built from its own schema field.
   return Object.fromEntries(entries) as SearchParamsResult<S>;
 };

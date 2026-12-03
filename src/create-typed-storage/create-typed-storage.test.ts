@@ -5,7 +5,10 @@ interface Settings {
 }
 
 const parseSettings = (value: unknown): Settings | null =>
-  typeof value === 'object' && value !== null && 'theme' in value && (value.theme === 'light' || value.theme === 'dark')
+  typeof value === 'object' &&
+  value !== null &&
+  'theme' in value &&
+  (value.theme === 'light' || value.theme === 'dark')
     ? { theme: value.theme }
     : null;
 
@@ -37,7 +40,11 @@ describe('createTypedStorage', () => {
   });
 
   it('returns null for a missing key', () => {
-    const settings = createTypedStorage({ key: 'settings', parse: parseSettings, storage: createMemoryStorage() });
+    const settings = createTypedStorage({
+      key: 'settings',
+      parse: parseSettings,
+      storage: createMemoryStorage(),
+    });
     expect(settings.get()).toBeNull();
   });
 
@@ -82,7 +89,11 @@ describe('createTypedStorage', () => {
   });
 
   it('infers the value type from parse', () => {
-    const settings = createTypedStorage({ key: 'settings', parse: parseSettings, storage: createMemoryStorage() });
+    const settings = createTypedStorage({
+      key: 'settings',
+      parse: parseSettings,
+      storage: createMemoryStorage(),
+    });
     expectTypeOf(settings.get()).toEqualTypeOf<Settings | null>();
   });
 });

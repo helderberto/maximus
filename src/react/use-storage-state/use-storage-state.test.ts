@@ -56,12 +56,16 @@ describe('useStorageState', () => {
 
   it.each(['"blue"', '{oops'])('falls back to the initial value for stored %s', (stored) => {
     localStorage.setItem('theme', stored);
-    const { result } = renderHook(() => useStorageState('theme', { initialValue: 'light', parse: parseTheme }));
+    const { result } = renderHook(() =>
+      useStorageState('theme', { initialValue: 'light', parse: parseTheme }),
+    );
     expect(result.current[0]).toBe('light');
   });
 
   it('uses another storage', () => {
-    const { result } = renderHook(() => useStorageState('count', { initialValue: 0, storage: sessionStorage }));
+    const { result } = renderHook(() =>
+      useStorageState('count', { initialValue: 0, storage: sessionStorage }),
+    );
     act(() => result.current[1](4));
     expect(sessionStorage.getItem('count')).toBe('4');
     sessionStorage.clear();
@@ -79,7 +83,9 @@ describe('useStorageState', () => {
   });
 
   it('infers the value type from parse', () => {
-    const { result } = renderHook(() => useStorageState('theme', { initialValue: 'light', parse: parseTheme }));
+    const { result } = renderHook(() =>
+      useStorageState('theme', { initialValue: 'light', parse: parseTheme }),
+    );
     expectTypeOf(result.current[0]).toEqualTypeOf<'light' | 'dark'>();
   });
 });

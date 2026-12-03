@@ -32,4 +32,6 @@ type FieldValue<F> = F extends ArrayType
       : never;
 
 /** The parsed object. Scalars without a default are `null` when missing or invalid. */
-export type SearchParamsResult<S extends SearchParamsSchema> = { -readonly [K in keyof S]: FieldValue<S[K]> };
+export type SearchParamsResult<S extends SearchParamsSchema> = {
+  -readonly [K in keyof S]: FieldValue<S[K]>;
+};

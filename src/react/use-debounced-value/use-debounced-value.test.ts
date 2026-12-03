@@ -17,9 +17,12 @@ describe('useDebouncedValue', () => {
   });
 
   it('updates only after the value stops changing for the wait', () => {
-    const { result, rerender } = renderHook(({ value }) => useDebouncedValue(value, { wait: 100 }), {
-      initialProps: { value: 'a' },
-    });
+    const { result, rerender } = renderHook(
+      ({ value }) => useDebouncedValue(value, { wait: 100 }),
+      {
+        initialProps: { value: 'a' },
+      },
+    );
     rerender({ value: 'b' });
     act(() => vi.advanceTimersByTime(50));
     rerender({ value: 'c' });

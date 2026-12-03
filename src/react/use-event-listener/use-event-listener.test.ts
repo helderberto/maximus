@@ -21,15 +21,20 @@ describe('useEventListener', () => {
   });
 
   it('ignores a null target', () => {
-    expect(() => renderHook(() => useEventListener(null, { type: 'click', listener: vi.fn() }))).not.toThrow();
+    expect(() =>
+      renderHook(() => useEventListener(null, { type: 'click', listener: vi.fn() })),
+    ).not.toThrow();
   });
 
   it('calls the latest listener', () => {
     const first = vi.fn();
     const second = vi.fn();
-    const { rerender } = renderHook(({ listener }) => useEventListener(window, { type: 'resize', listener }), {
-      initialProps: { listener: first },
-    });
+    const { rerender } = renderHook(
+      ({ listener }) => useEventListener(window, { type: 'resize', listener }),
+      {
+        initialProps: { listener: first },
+      },
+    );
     rerender({ listener: second });
     fireEvent(window, new Event('resize'));
     expect(first).not.toHaveBeenCalled();

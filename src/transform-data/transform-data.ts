@@ -9,12 +9,17 @@ interface RuntimeOptions {
   fields?: Record<string, string | ((dto: Record<string, unknown>) => unknown)>;
 }
 
-const transformOne = (dto: Record<string, unknown>, { keys, exclude, fields }: RuntimeOptions): unknown => {
+const transformOne = (
+  dto: Record<string, unknown>,
+  { keys, exclude, fields }: RuntimeOptions,
+): unknown => {
   // Excluded keys are dropped before conversion, so their values are never walked.
   const kept = exclude?.length
     ? Object.fromEntries(Object.entries(dto).filter(([key]) => !exclude.includes(key)))
     : dto;
-  const domain: Record<string, unknown> = keys ? { ...(convertKeys(kept, { to: keys }) as object) } : {};
+  const domain: Record<string, unknown> = keys
+    ? { ...(convertKeys(kept, { to: keys }) as object) }
+    : {};
   for (const [field, source] of Object.entries(fields ?? {})) {
     domain[field] = typeof source === 'function' ? source(dto) : dto[source];
   }

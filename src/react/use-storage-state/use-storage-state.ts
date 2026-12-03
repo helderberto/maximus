@@ -1,5 +1,11 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
-import type { ParsedStorageStateOptions, Parse, SetValue, StorageState, StorageStateOptions } from './types';
+import type {
+  ParsedStorageStateOptions,
+  Parse,
+  SetValue,
+  StorageState,
+  StorageStateOptions,
+} from './types';
 
 const sameTabListeners = new Set<() => void>();
 
@@ -40,7 +46,10 @@ const attempt = <R>(run: () => R): R | null => {
  * const [count, setCount] = useStorageState('count', { initialValue: 0 })
  * const [theme] = useStorageState('theme', { initialValue: 'light', parse: (v) => (v === 'dark' ? v : null) })
  */
-export function useStorageState<const T>(key: string, options: ParsedStorageStateOptions<T>): StorageState<T>;
+export function useStorageState<const T>(
+  key: string,
+  options: ParsedStorageStateOptions<T>,
+): StorageState<T>;
 export function useStorageState<T>(key: string, options: StorageStateOptions<T>): StorageState<T>;
 export function useStorageState<T>(
   key: string,
@@ -48,7 +57,11 @@ export function useStorageState<T>(
 ): StorageState<T> {
   const { initialValue, parse } = options;
   const storage = useCallback(() => options.storage ?? localStorage, [options.storage]);
-  const raw = useSyncExternalStore(subscribe, () => attempt(() => storage().getItem(key)), getServerSnapshot);
+  const raw = useSyncExternalStore(
+    subscribe,
+    () => attempt(() => storage().getItem(key)),
+    getServerSnapshot,
+  );
 
   const decode = useCallback(
     (text: string | null): T | null => {

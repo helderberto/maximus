@@ -60,7 +60,9 @@ describe('convertKeys', () => {
   it('passes through primitives, null and non-plain objects', () => {
     const date = new Date();
     const map = new Map([['some_key', 1]]);
-    expect(convertKeys({ created_at: date, lookup: map, deleted_at: null }, { to: 'camelCase' })).toEqual({
+    expect(
+      convertKeys({ created_at: date, lookup: map, deleted_at: null }, { to: 'camelCase' }),
+    ).toEqual({
       createdAt: date,
       lookup: map,
       deletedAt: null,

@@ -1,7 +1,10 @@
 import type { ConvertKey, ConvertKeys, KeyCase } from '@/convert-keys/types';
 
 /** Keys of `Dto` whose value is assignable to `Value`. Optional keys carry `undefined`. */
-type KeysWithValue<Dto, Value> = Exclude<{ [K in keyof Dto]: Dto[K] extends Value ? K : never }[keyof Dto], undefined>;
+type KeysWithValue<Dto, Value> = Exclude<
+  { [K in keyof Dto]: Dto[K] extends Value ? K : never }[keyof Dto],
+  undefined
+>;
 
 /** A DTO key to copy, or a function that computes the field from the whole DTO. */
 export type FieldSource<Dto, Value> = KeysWithValue<Dto, Value> | ((dto: Dto) => Value);
@@ -33,7 +36,11 @@ type PatchFields<Dto, Domain, Missing extends keyof Domain> = {
 
 /** DTO keys whose converted name is not a domain field: the ones that would otherwise stay on the result. */
 type ExcludableKeys<Dto, Domain, Case extends KeyCase> = {
-  [K in keyof Dto]-?: K extends string ? (ConvertKey<K, Case> extends keyof Domain ? never : K) : never;
+  [K in keyof Dto]-?: K extends string
+    ? ConvertKey<K, Case> extends keyof Domain
+      ? never
+      : K
+    : never;
 }[keyof Dto];
 
 interface ConvertOptions<Dto, Domain, Case extends KeyCase> {
@@ -66,7 +73,8 @@ interface PatchFieldsOption<Fields> {
 type CaseOptions<Dto, Domain, Case extends KeyCase> =
   MissingFields<ConvertKeys<Dto, Case>, Domain> extends infer Missing extends keyof Domain
     ? [Missing] extends [never]
-      ? ConvertOptions<Dto, Domain, Case> & Partial<PatchFieldsOption<PatchFields<Dto, Domain, Missing>>>
+      ? ConvertOptions<Dto, Domain, Case> &
+          Partial<PatchFieldsOption<PatchFields<Dto, Domain, Missing>>>
       : ConvertOptions<Dto, Domain, Case> & PatchFieldsOption<PatchFields<Dto, Domain, Missing>>
     : never;
 

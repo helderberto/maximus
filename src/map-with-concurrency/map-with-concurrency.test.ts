@@ -30,10 +30,12 @@ describe('mapWithConcurrency', () => {
   });
 
   it('passes the index', async () => {
-    expect(await mapWithConcurrency(['a', 'b'], { limit: 1, fn: async (item, index) => `${item}${index}` })).toEqual([
-      'a0',
-      'b1',
-    ]);
+    expect(
+      await mapWithConcurrency(['a', 'b'], {
+        limit: 1,
+        fn: async (item, index) => `${item}${index}`,
+      }),
+    ).toEqual(['a0', 'b1']);
   });
 
   it('rejects on the first error and stops starting new items', async () => {
@@ -68,6 +70,8 @@ describe('mapWithConcurrency', () => {
   });
 
   it('infers the result type', () => {
-    expectTypeOf(mapWithConcurrency([1], { limit: 1, fn: async (n) => String(n) })).toEqualTypeOf<Promise<string[]>>();
+    expectTypeOf(mapWithConcurrency([1], { limit: 1, fn: async (n) => String(n) })).toEqualTypeOf<
+      Promise<string[]>
+    >();
   });
 });
