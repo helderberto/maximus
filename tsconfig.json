@@ -1,17 +1,10 @@
 {
+  "extends": "@helderberto/tsconfig/ts-library",
   "compilerOptions": {
-    "target": "ES2023",
-    "lib": ["ES2023", "DOM"],
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "strict": true,
     "noEmit": true,
-    "isolatedModules": true,
-    "skipLibCheck": true,
     "paths": {
       "@/*": ["./src/*"]
-    },
-    "types": ["node", "vitest/globals"]
+    }
   },
   "include": ["src", "*.ts"]
 }
