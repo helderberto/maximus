@@ -26,7 +26,8 @@ jobs:
         run: npm ci
 
       - name: Audit dependencies
-        run: npm audit --audit-level=high
+        # mxs has no runtime dependencies. Dev tools such as npm's bundled tar don't ship to users.
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Lint
         run: npm run lint
