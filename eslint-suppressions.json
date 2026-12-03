@@ -1,0 +1,37 @@
+{
+  "src/convert-keys/convert-keys.ts": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/debounce/debounce.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/map-with-concurrency/map-with-concurrency.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/react/use-storage-state/use-storage-state.ts": {
+    "@typescript-eslint/unified-signatures": {
+      "count": 1
+    }
+  },
+  "src/retry/retry.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/throttle/throttle.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/transform-data/transform-data.integration.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  }
+}
