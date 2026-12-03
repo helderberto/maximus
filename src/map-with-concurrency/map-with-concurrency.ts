@@ -27,7 +27,7 @@ export const mapWithConcurrency = async <T, R>(
       const index = next;
       next += 1;
       try {
-        results[index] = await options.fn(items[index], index);
+        results[index] = await options.fn(items[index] as T, index);
       } catch (error) {
         failed = true;
         throw error;

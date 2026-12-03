@@ -4,7 +4,7 @@ const eslint = new ESLint({ ignore: false });
 
 const ruleIdsFor = async (file: string): Promise<string[]> => {
   const [result] = await eslint.lintFiles([`eslint-fixtures/${file}`]);
-  return result.messages.map((message) => message.ruleId ?? 'parse-error');
+  return (result?.messages ?? []).map((message) => message.ruleId ?? 'parse-error');
 };
 
 describe('eslint rules', () => {
