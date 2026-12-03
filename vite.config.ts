@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import dts from 'vite-plugin-dts';
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [dts({ tsconfigPath: './tsconfig.build.json', bundleTypes: true })],
@@ -20,10 +20,5 @@ export default defineConfig({
         entryFileNames: '[name].js',
       },
     },
-  },
-  test: {
-    globals: true,
-    // Node's own localStorage global would shadow the happy-dom one.
-    execArgv: ['--no-experimental-webstorage'],
   },
 });
