@@ -35,19 +35,11 @@
     "prepublishOnly": "npm run build",
     "validate": "npm run lint && npm test",
     "typecheck": "tsc --noEmit",
-    "commitlint": "commitlint",
-    "lint-staged": "lint-staged",
     "release": "semantic-release",
-    "format:check": "prettier --check ."
-  },
-  "lint-staged": {
-    "*.{ts,js}": [
-      "eslint --fix",
-      "vitest related --run"
-    ],
-    "*.{json,md}": [
-      "prettier --write"
-    ]
+    "format:check": "prettier --check .",
+    "prepare": "lefthook install",
+    "format:staged": "prettier --write --ignore-unknown",
+    "lint:staged": "eslint --no-warn-ignored"
   },
   "repository": {
     "type": "git",
@@ -72,9 +64,8 @@
     "README.md"
   ],
   "devDependencies": {
-    "@commitlint/cli": "18.6.1",
-    "@commitlint/config-conventional": "16.2.4",
     "@helderberto/eslint-config": "0.1.0",
+    "@helderberto/lefthook-config": "0.1.0",
     "@helderberto/prettier-config": "0.1.0",
     "@helderberto/tsconfig": "0.1.0",
     "@helderberto/vitest-config": "0.1.0",
@@ -92,8 +83,7 @@
     "eslint": "10.16.0",
     "eslint-plugin-check-file": "3.3.2",
     "happy-dom": "21.0.4",
-    "husky": "7.0.4",
-    "lint-staged": "12.3.2",
+    "lefthook": "2.2.4",
     "prettier": "3.10.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
