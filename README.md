@@ -71,4 +71,4 @@ Read [AGENTS.md](AGENTS.md) for the project rules. Commits follow [Conventional 
 
 ## License
 
-[MIT License](LICENSE) © Helder Burato Berto
+[MIT License](./LICENSE) © [Helder Berto](https://github.com/helderberto)
