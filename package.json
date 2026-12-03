@@ -108,6 +108,7 @@
   "overrides": {
     "ajv-draft-04": {
       "ajv": "8.20.0"
-    }
+    },
+    "cross-spawn": "7.1.2"
   }
 }
