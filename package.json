@@ -39,7 +39,9 @@
     "format:check": "prettier --check .",
     "prepare": "lefthook install",
     "format:staged": "prettier --write --ignore-unknown",
-    "lint:staged": "eslint --no-warn-ignored"
+    "lint:staged": "eslint --no-warn-ignored",
+    "publint": "publint",
+    "attw": "attw --pack . --profile esm-only"
   },
   "repository": {
     "type": "git",
@@ -64,6 +66,7 @@
     "README.md"
   ],
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
     "@helderberto/eslint-config": "0.1.0",
     "@helderberto/lefthook-config": "0.1.0",
     "@helderberto/prettier-config": "0.1.0",
@@ -85,6 +88,7 @@
     "happy-dom": "21.0.4",
     "lefthook": "2.2.4",
     "prettier": "3.10.1",
+    "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "semantic-release": "25.0.9",
