@@ -44,6 +44,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Lint package
+        run: npm run publint
+
+      - name: Check package types
+        run: npm run attw
+
   release:
     needs: validate
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
