@@ -72,9 +72,9 @@ describe('buildPath', () => {
 
     it('rejects a missing required param', () => {
       // @ts-expect-error: userId is required by the pattern, so omitting it must not type-check.
-      buildPath('/users/:userId', { params: {} });
+      expectTypeOf(buildPath).toBeCallableWith('/users/:userId', { params: {} });
       // @ts-expect-error: options are required when the pattern has a required param.
-      buildPath('/users/:userId');
+      expectTypeOf(buildPath).toBeCallableWith('/users/:userId');
     });
   });
 });
