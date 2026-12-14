@@ -50,22 +50,14 @@ jobs:
       - name: Check package types
         run: npm run attw
 
-  release:
-    needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  changelog:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    concurrency:
-      group: release
-      cancel-in-progress: false
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
-      id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
+          # release check diffs the branch against its base.
           fetch-depth: 0
 
       - name: Setup Node
@@ -77,13 +69,66 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
-        run: npm run build
+      # A merge to main releases what [Unreleased] lists, so every shipped change needs an entry.
+      - name: Check changelog
+        run: npm run release -- check --base "origin/$GITHUB_BASE_REF"
 
-      - name: Release
-        run: npm run release
+  release:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      # Queued runs check out main's tip, so each sees earlier releases.
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Cut
+        id: cut
+        run: npm run release -- cut
+
+      - name: Push release
+        if: steps.cut.outputs.releases != '[]'
+        run: git push --atomic origin HEAD:main --tags
+
+      # Skips versions already on npm, so a rerun retries a failed publish.
+      - name: Publish
+        run: npm run release -- publish
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Trusted publishing (GitHub OIDC) needs no token. NPM_TOKEN is the fallback until it is set up on npmjs.com.
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
+
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version package.json)
+          tag="v$version"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null && ! gh release view "$tag" >/dev/null 2>&1; then
+            awk -v v="[$version]" 'index($0, "## " v) == 1 { f = 1; next } /^## \[/ { f = 0 } f' CHANGELOG.md > notes.md
+            gh release create "$tag" --title "$tag" --notes-file notes.md --verify-tag
+          fi

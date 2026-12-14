@@ -1,5 +1,7 @@
 # Changelog
 
+## [Unreleased]
+
 ## [1.2.0] - 2026-11-21
 
 ### Added
@@ -70,6 +72,7 @@ Tagged but not published to npm. Its deprecations ship as removals in 1.0.0.
 
 Earlier versions: see the [git history](https://github.com/helderberto/maximus/commits/v0.10.1).
 
+[unreleased]: https://github.com/helderberto/maximus/compare/v1.2.0...HEAD
 [1.2.0]: https://github.com/helderberto/maximus/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/helderberto/maximus/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/helderberto/maximus/compare/v1.0.0...v1.1.0

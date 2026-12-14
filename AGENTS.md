@@ -21,10 +21,10 @@ See `docs/adr/0001-deep-modules-platform-first.md`.
 
 - Exact dependency versions, no `^` or `~` (`.npmrc` sets `save-prefix=""`).
 - Versioning: [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
-- Atomic [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). Nothing checks them on commit, but semantic-release reads them. A squash merge takes the PR title, so the title follows them too.
-- [semantic-release](https://github.com/semantic-release/semantic-release), configured in `release.config.ts`, releases every push to `main` from the commit types: `feat` is minor, `fix` patch, and `!` or a `BREAKING CHANGE:` footer major.
-- `docs`, `refactor`, `perf`, `style`, `build` cut a patch release. `chore`, `ci`, `test` don't.
-- semantic-release owns `version` and `CHANGELOG.md`, commits them as `chore(release): x.y.z`, publishes to npm with provenance and creates the GitHub release. Never edit, tag or publish by hand.
+- Atomic [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). `npm run release -- draft` reads them. A squash merge takes the PR title, so the title follows them too.
+- A shipped change adds an entry under `## [Unreleased]` in `CHANGELOG.md`: run `npm run release -- draft`, then edit it. Dev-only changes add none. CI's `release check` enforces it on PRs.
+- [@helderberto/release](https://www.npmjs.com/package/@helderberto/release) releases each push to `main` with entries under `[Unreleased]`: `Removed` is major, `Added`, `Changed`, `Deprecated` minor, `Fixed`, `Security` patch.
+- It commits `version` and `CHANGELOG.md`, tags, publishes to npm with provenance and creates the GitHub release. Never edit released sections, tag or publish by hand.
 
 ## API design
 
